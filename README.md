@@ -10,21 +10,29 @@
 
 ## 安装
 
-在 DSH 里用插件管理器安装（`Plugins` → 添加本地目录），或从仓库克隆后指向具体子目录：
+### 方式一：直接从 GitHub 装（推荐）
+
+装某个子目录里的插件，spec 要带 `#path:/`：
 
 ```bash
-git clone https://github.com/Nineyears/dsh-plugins.git
-# 然后在 DSH 的 Plugins 里添加：
-#   ~/dsh-plugins/plugins/turn-wheel-navigator
+pnpm add "github:Nineyears/dsh-plugins#path:/plugins/turn-wheel-navigator"
 ```
 
-也可以让 Agent 安装：
+让 Agent 装，就是把这个 spec 交给 `plugin_manager install_bundle`（DSH 支持 `github:user/repo` 形式的 git spec）。已实测：装完 `node_modules/dsh-turn-wheel-navigator/` 里是完整插件（`package.json`、`client.js`、`cordis.patch.yml`、locale、icon 都在）。
+
+### 方式二：克隆后指向子目录
+
+```bash
+git clone https://github.com/Nineyears/dsh-plugins.git ~/dsh-plugins
+```
+
+然后在 DSH 的 `Plugins` 里添加 `~/dsh-plugins/plugins/turn-wheel-navigator`，或：
 
 ```
-plugin_manager install_bundle target="/绝对路径/dsh-plugins/plugins/turn-wheel-navigator"
+plugin_manager install_bundle target="/Users/<你>/dsh-plugins/plugins/turn-wheel-navigator"
 ```
 
-> 注意：DSH 的本地安装要求**绝对路径**，且指向**插件自己的目录**（含 `package.json`），不是仓库根。
+> 两条注意：本地安装要求**绝对路径**；路径要指向**插件自己的目录**（含 `package.json`），不是仓库根。
 
 ## 每个插件的结构
 
