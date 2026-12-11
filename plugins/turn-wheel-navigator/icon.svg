@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Turn rail with wheel">
+  <!-- A vertical rail of turns; the wheel mark rides it, and the lit tick is the turn in view. -->
+  <g fill="none" stroke="#8A8F98" stroke-width="2" stroke-linecap="round">
+    <path d="M24 7h4"/>
+    <path d="M24 12h4"/>
+    <path d="M24 17h4"/>
+    <path d="M24 27h4"/>
+    <path d="M24 32h4"/>
+  </g>
+  <g fill="none" stroke="#2E7CF6" stroke-width="2.2" stroke-linecap="round">
+    <path d="M21 22h7"/>
+  </g>
+  <circle cx="13" cy="18" r="7" fill="none" stroke="#2E7CF6" stroke-width="2"/>
+  <path d="M13 14v3.4" fill="none" stroke="#2E7CF6" stroke-width="2" stroke-linecap="round"/>
+</svg>

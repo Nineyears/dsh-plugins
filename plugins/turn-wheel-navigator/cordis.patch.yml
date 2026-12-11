@@ -1,0 +1,5 @@
+# Host half: nothing to register. The capability is entirely in the browser
+# half, which walks Turns while the pointer wheels over the shipped rail.
+- insert:
+    - id: turn-wheel-navigator
+      name: 'dsh-turn-wheel-navigator'
