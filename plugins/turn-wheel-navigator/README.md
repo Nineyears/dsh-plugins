@@ -30,11 +30,17 @@
 | `cordis.patch.yml` | 插入插件行 |
 | `locale/*.json` | 插件市场里显示的名称与说明 |
 
-安装方式：`plugin_manager install_bundle` 指向本目录，或 **Plugins** 里添加本地目录。
+安装方式：从 GitHub 直接装（推荐）
+
+```bash
+pnpm add "github:Nineyears/dsh-plugins#path:/plugins/turn-wheel-navigator"
+```
+
+或克隆 [dsh-plugins](https://github.com/Nineyears/dsh-plugins) 后，在 **Plugins** 里添加本目录的绝对路径。
 
 ## 依赖宿主哪些约定（潜在限制）
 
-轨道没有自己的插槽，所以它读取宿主**已发布的 DOM 契约**，并通过点击宿主轨道来驱动宿主自己的导航（历史分页、锚定、折叠都由宿主负责）：
+轨道没有自己的插槽，所以它读取宿主**已发布的 DOM 契约**，并借用宿主轨道驱动宿主自己的历史分页（锚定、折叠仍由宿主负责）：
 
 - 宿主右侧轨道：`nav` 内的 `button[data-index]`、数字写在 `aria-label` 里、当前项带 `aria-current="true"`；虚拟容器高度 = 轮次数 × 10px。
 - 正文行：`data-chat-turn="<n>"`、`data-chat-flow-kind="user" | "assistant-step"`。
